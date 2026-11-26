@@ -39,12 +39,6 @@ services:
     env_file: .env
     ports:
       - "8000:8000"
-    labels:
-      - homepage.group=Development
-      - homepage.name=weather-monitor
-      - homepage.icon=homer
-      - homepage.href=http://hl.lan:9090
-      - homepage.description=weather monitor
     volumes:
       - ./data:/app/data
       - ./sensors.yaml:/app/sensors.yaml:ro
@@ -83,6 +77,12 @@ services:
   grafana:
     image: grafana/grafana:latest
     restart: unless-stopped
+    labels:
+      - homepage.group=Development
+      - homepage.name=weather-monitor
+      - homepage.icon=homer
+      - homepage.href=http://hl.lan:8000
+      - homepage.description=weather monitor
     ports:
       - "3000:3000"
     volumes:
